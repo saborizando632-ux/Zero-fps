@@ -1,0 +1,24 @@
+
+name: Servidor HTTP
+
+on:
+  workflow_dispatch:
+
+jobs:
+  servidor:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Baixar repositório
+        uses: actions/checkout@v4
+
+      - name: Extrair ZIP automaticamente
+        run: |
+          mkdir projeto
+          unzip -o *.zip -d projeto
+
+      - name: Iniciar servidor Python
+        run: |
+          cd projeto
+          python3 -m http.server 8000 &
+          sleep 21600
